@@ -7,7 +7,7 @@ import os
 
 from priority_queue import MinHeap, PriorityQueue
 
-class TestTimeout(Exception):
+class TimeoutException(Exception):
     pass
 
 # inspired by https://stackoverflow.com/a/49567288/3946214 - chatgpt added windows
@@ -30,7 +30,7 @@ class test_timeout:
 
     # ---------- Unix/macOS implementation ----------
     def _handle_timeout(self, signum, frame):
-        raise TestTimeout(self.error_message)
+        raise TimeoutException(self.error_message)
 
     # ---------- Windows/thread implementation ----------
     def _thread_runner(self, fn):
@@ -52,7 +52,7 @@ class test_timeout:
         self._thread.join(self.seconds)
 
         if self._thread.is_alive():
-            raise TestTimeout(self.error_message)
+            raise TimeoutException(self.error_message)
 
         if self._exc is not None:
             raise self._exc
