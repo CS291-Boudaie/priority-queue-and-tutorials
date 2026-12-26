@@ -15,7 +15,7 @@
         1. Run `curl -LsSf https://astral.sh/uv/install.sh | sh`
 4. Run `uv run --with jupyter jupyter lab` in the terminal to start Jupyter Lab.
 5. Open `priority_queue` notebook and begin working on the assignment. There are two other notebooks as well for tutorials.
-   1. Actual priority queue implementation is in the priority_queue/prioritiy_queue.py file. The notebook is used for testing.
+   1. Actual priority queue implementation is in the priority_queue/priority_queue.py file. The notebook is used for testing.
 6. To run tests, in your terminal, run `uv run pytest`, or run them in the notebook. If you failed any tests, you can look at the test to see what it is doing.
 7. When done, commit your changes and push them to GitHub.
    1. `git add .`

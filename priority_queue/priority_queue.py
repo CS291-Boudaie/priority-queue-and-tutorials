@@ -30,13 +30,12 @@
 # Read more: https://en.wikipedia.org/wiki/Heap_(data_structure)
 
 # You can also watch this video, but note it starts indexing at 1 (different math).
-# You may implement a 1-indexed heap if you want (leave index 0 unused), or use 0-indexing.
-# Either approach works:
+# Your heap must start at index 0, with the formulas above, because the tests check self.data directly:
 # https://www.youtube.com/watch?v=0wPlzMU-k00
 
 # For this assignment, the items added to the priority queue can be any object.
 # You will only compute/compare priorities (ints).
-# For peek() and pop(), return (item, priority) as a tuple.
+# For peek() and pop(), return (priority, item) as a tuple, or None if it is empty.
 
 class MinHeap:
     def __init__(self):
@@ -51,7 +50,7 @@ class MinHeap:
 
     def peek(self):
         # TODO: Return (priority, item) but do NOT remove
-        # If empty, return None (or raise an error)
+        # If empty, return None
         pass
 
     def add(self, priority, item):
@@ -61,6 +60,7 @@ class MinHeap:
 
     def pop_min(self):
         # TODO: Remove and return the smallest element (priority, item)
+        # If empty, return None
         # Steps:
         # 1) swap root with last element
         # 2) pop last element (former root)
